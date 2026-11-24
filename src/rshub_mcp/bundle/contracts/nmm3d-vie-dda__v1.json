@@ -1,0 +1,485 @@
+{
+  "bundle_version": 1,
+  "model_id": "nmm3d-vie-dda/v1",
+  "package": "NMM3D-VIE-DDA/v1",
+  "scenario_flag": "soil",
+  "algorithm": "vie",
+  "output_vars": [
+    "sigma",
+    "tb"
+  ],
+  "credits": 1,
+  "units": {
+    "Lx": "m",
+    "Ly": "m",
+    "Lz": "m",
+    "Tb": "K",
+    "Tg": "K",
+    "Ts": "K",
+    "angle": "deg",
+    "backscatter_angle": "deg",
+    "d": "m",
+    "fGHz": "GHz",
+    "g_coh": "dB",
+    "g_inc": "dB",
+    "g_tot": "dB",
+    "phis": "deg",
+    "soil.layers_bottom_to_top[].CLx": "m",
+    "soil.layers_bottom_to_top[].CLy": "m",
+    "soil.layers_bottom_to_top[].RMSHeight": "m",
+    "soil.layers_bottom_to_top[].Tb": "K",
+    "soil.layers_bottom_to_top[].layerZaxis": "m",
+    "theta_xoz": "deg",
+    "thetas": "deg",
+    "xr": "m",
+    "yr": "m",
+    "zr": "m"
+  },
+  "defaults": {
+    "algorithm": "vie",
+    "dielectric": {
+      "epsr_g_re": 5.98,
+      "epsr_g_im": 0.54
+    },
+    "dielectric.epsr_g_im": 0.54,
+    "dielectric.epsr_g_re": 5.98,
+    "geometry": {
+      "Lx": 1.6,
+      "Ly": 1.6,
+      "Lz": 0.08,
+      "xr": -0.8,
+      "yr": -0.8,
+      "zr": 0,
+      "d": 0.004
+    },
+    "geometry.Lx": 1.6,
+    "geometry.Ly": 1.6,
+    "geometry.Lz": 0.08,
+    "geometry.d": 0.004,
+    "geometry.xr": -0.8,
+    "geometry.yr": -0.8,
+    "geometry.zr": 0,
+    "microwave": {
+      "fGHz": 1.26,
+      "angle": 30,
+      "output_var": "sigma"
+    },
+    "microwave.angle": 30,
+    "microwave.fGHz": 1.26,
+    "microwave.output_var": "sigma",
+    "monte_carlo": {
+      "nr": 15,
+      "ir_beg": 1,
+      "ir_end": 15
+    },
+    "monte_carlo.ir_beg": 1,
+    "monte_carlo.ir_end": 15,
+    "monte_carlo.nr": 15,
+    "output_var": "sigma",
+    "slurm": {
+      "glut": {
+        "cpus_per_task": 64
+      },
+      "dda": {
+        "nodes": 1,
+        "ntasks": 21,
+        "cpus_per_task": 1,
+        "array_concurrency": 1
+      }
+    },
+    "slurm.dda": {
+      "nodes": 1,
+      "ntasks": 21,
+      "cpus_per_task": 1,
+      "array_concurrency": 1
+    },
+    "slurm.dda.array_concurrency": 1,
+    "slurm.dda.cpus_per_task": 1,
+    "slurm.dda.nodes": 1,
+    "slurm.dda.ntasks": 21,
+    "slurm.glut": {
+      "cpus_per_task": 64
+    },
+    "slurm.glut.cpus_per_task": 64,
+    "soil": {
+      "layers_bottom_to_top": [
+        {
+          "soilType": 2,
+          "RMSHeight": 0.0,
+          "CLx": 0.0,
+          "CLy": 0.0,
+          "layerZaxis": 0.001,
+          "epsr_re": 5.9308,
+          "epsr_im": 0.5349,
+          "Tb": 273.15
+        }
+      ]
+    },
+    "soil.layers_bottom_to_top": [
+      {
+        "soilType": 2,
+        "RMSHeight": 0.0,
+        "CLx": 0.0,
+        "CLy": 0.0,
+        "layerZaxis": 0.001,
+        "epsr_re": 5.9308,
+        "epsr_im": 0.5349,
+        "Tb": 273.15
+      }
+    ],
+    "soil.layers_bottom_to_top[].CLx": 0.0,
+    "soil.layers_bottom_to_top[].CLy": 0.0,
+    "soil.layers_bottom_to_top[].RMSHeight": 0.0,
+    "soil.layers_bottom_to_top[].Tb": 273.15,
+    "soil.layers_bottom_to_top[].epsr_im": 0.5349,
+    "soil.layers_bottom_to_top[].epsr_re": 5.9308,
+    "soil.layers_bottom_to_top[].layerZaxis": 0.001,
+    "soil.layers_bottom_to_top[].soilType": 2,
+    "solver": {
+      "tol": 0.001,
+      "rest": 10,
+      "maxiter": 30000
+    },
+    "solver.maxiter": 30000,
+    "solver.rest": 10,
+    "solver.tol": 0.001,
+    "temperature": {
+      "Ts": 273.15,
+      "Tg": 273.15
+    },
+    "temperature.Tg": 273.15,
+    "temperature.Ts": 273.15
+  },
+  "layer_fields": [],
+  "scalar_to_array_fields": [],
+  "input_aliases": {},
+  "ignored_input_fields": [],
+  "ignored_input_prefixes": [],
+  "surface_models_by_output": {},
+  "parameter_labels": {
+    "Lx": "Simulation-domain length in the x direction",
+    "Ly": "Simulation-domain length in the y direction",
+    "Lz": "Simulation-domain depth in the z direction",
+    "Tb": "Mean V- and H-polarized brightness temperatures",
+    "Tg": "Ground temperature",
+    "Ts": "Top layer medium temperature",
+    "algorithm": "Radiative transfer / scattering algorithm",
+    "angle": "Incidence angle",
+    "backscatter": "Total bistatic scattering coefficients in the backscattering direction, gamma_back, in VV, HV, VH, HH order",
+    "backscatter_angle": "Backscattering angles and angle errors",
+    "d": "Spatial discretization resolution",
+    "dielectric": "dielectric",
+    "dielectric.epsr_g_im": "dielectric.epsr_g_im",
+    "dielectric.epsr_g_re": "dielectric.epsr_g_re",
+    "epsr_g_im": "Imaginary part of the ground relative permittivity",
+    "epsr_g_re": "Real part of the ground relative permittivity",
+    "fGHz": "Microwave frequency",
+    "g_coh": "Coherent bistatic scattering coefficients",
+    "g_inc": "Incoherent bistatic scattering coefficients",
+    "g_tot": "Total bistatic scattering coefficients",
+    "g_tot_inxozHH": "Total HH bistatic coefficients in the incidence plane",
+    "g_tot_inxozHV": "Total HV bistatic coefficients in the incidence plane",
+    "g_tot_inxozVH": "Total VH bistatic coefficients in the incidence plane",
+    "g_tot_inxozVV": "Total VV bistatic coefficients in the incidence plane",
+    "geometry": "geometry",
+    "geometry.Lx": "geometry.Lx",
+    "geometry.Ly": "geometry.Ly",
+    "geometry.Lz": "geometry.Lz",
+    "geometry.d": "geometry.d",
+    "geometry.xr": "geometry.xr",
+    "geometry.yr": "geometry.yr",
+    "geometry.zr": "geometry.zr",
+    "info_json": "JSON metadata for the outputs",
+    "maxiter": "Maximum GMRES iteration count",
+    "microwave": "microwave",
+    "microwave.angle": "microwave.angle",
+    "microwave.fGHz": "microwave.fGHz",
+    "microwave.output_var": "microwave.output_var",
+    "monte_carlo": "monte_carlo",
+    "monte_carlo.ir_beg": "monte_carlo.ir_beg",
+    "monte_carlo.ir_end": "monte_carlo.ir_end",
+    "monte_carlo.nr": "monte_carlo.nr",
+    "nr": "Number of medium realizations generated and combined in post-processing",
+    "output_var": "Output mode (tb = passive brightness temp, sigma = active backscatter)",
+    "phis": "Scattering azimuth angles",
+    "rest": "GMRES restart parameter",
+    "slurm": "slurm",
+    "slurm.dda": "slurm.dda",
+    "slurm.dda.array_concurrency": "slurm.dda.array_concurrency",
+    "slurm.dda.cpus_per_task": "slurm.dda.cpus_per_task",
+    "slurm.dda.nodes": "slurm.dda.nodes",
+    "slurm.dda.ntasks": "slurm.dda.ntasks",
+    "slurm.glut": "slurm.glut",
+    "slurm.glut.cpus_per_task": "slurm.glut.cpus_per_task",
+    "soil": "Soil profile data are ordered from bottom to top",
+    "soil.layers_bottom_to_top": "Soil profile layers ordered from bottom to top",
+    "soil.layers_bottom_to_top[].CLx": "Correlation length in the x direction",
+    "soil.layers_bottom_to_top[].CLy": "Correlation length in the y direction",
+    "soil.layers_bottom_to_top[].RMSHeight": "RMS roughness height",
+    "soil.layers_bottom_to_top[].Tb": "Layer physical temperature used in layer-emission calculations",
+    "soil.layers_bottom_to_top[].epsr_im": "Imaginary part of layer relative permittivity",
+    "soil.layers_bottom_to_top[].epsr_re": "Real part of layer relative permittivity",
+    "soil.layers_bottom_to_top[].layerZaxis": "Layer top elevation parameter, ordered from bottom to top",
+    "soil.layers_bottom_to_top[].soilType": "Roughness correlation type: 1 Gaussian or 2 exponential",
+    "solver": "solver",
+    "solver.maxiter": "solver.maxiter",
+    "solver.rest": "solver.rest",
+    "solver.tol": "solver.tol",
+    "temperature": "temperature",
+    "temperature.Tg": "temperature.Tg",
+    "temperature.Ts": "temperature.Ts",
+    "theta_xoz": "Scattering angles in the incidence plane",
+    "thetas": "Scattering polar angles",
+    "tol": "GMRES convergence tolerance",
+    "xr": "Position of the left x boundary",
+    "yr": "Position of the back y boundary",
+    "zr": "Position of the bottom z boundary"
+  },
+  "parameter_notes": {
+    "Lx": "Simulation-domain length in the x direction.",
+    "Ly": "Simulation-domain length in the y direction.",
+    "Lz": "Simulation-domain depth in the z direction.",
+    "Tb": "Mean V- and H-polarized brightness temperatures.",
+    "Tg": "Ground temperature used in the transmitted brightness-temperature contribution.",
+    "Ts": "Top layer medium temperature; documented as a dummy variable that may not be used.",
+    "algorithm": "Soil algorithm identifier: `vie`.",
+    "angle": "Incidence angle.",
+    "backscatter": "Total bistatic scattering coefficients in the backscattering direction, gamma_back, in VV, HV, VH, HH order; linear scale.",
+    "backscatter_angle": "Backscattering angles and angle errors.",
+    "d": "Spatial discretization resolution.",
+    "epsr_g_im": "Imaginary part of the ground relative permittivity.",
+    "epsr_g_re": "Real part of the ground relative permittivity.",
+    "fGHz": "Microwave frequency.",
+    "g_coh": "Coherent bistatic scattering coefficients.",
+    "g_inc": "Incoherent bistatic scattering coefficients.",
+    "g_tot": "Total bistatic scattering coefficients.",
+    "g_tot_inxozHH": "Total HH bistatic coefficients in the incidence plane.",
+    "g_tot_inxozHV": "Total HV bistatic coefficients in the incidence plane.",
+    "g_tot_inxozVH": "Total VH bistatic coefficients in the incidence plane.",
+    "g_tot_inxozVV": "Total VV bistatic coefficients in the incidence plane.",
+    "info_json": "JSON metadata for the outputs.",
+    "maxiter": "Maximum GMRES iteration count.",
+    "nr": "Number of medium realizations generated and combined in post-processing.",
+    "output_var": "Output type: `tb` (passive brightness temperature) or `sigma` (active backscatter).",
+    "phis": "Scattering azimuth angles.",
+    "rest": "GMRES restart parameter.",
+    "soil": "Soil profile data are ordered from bottom to top.",
+    "soil.layers_bottom_to_top": "Soil profile layers ordered from bottom to top; each layer uses the documented soil fields.",
+    "soil.layers_bottom_to_top[].CLx": "Correlation length in the x direction.",
+    "soil.layers_bottom_to_top[].CLy": "Correlation length in the y direction.",
+    "soil.layers_bottom_to_top[].RMSHeight": "RMS roughness height.",
+    "soil.layers_bottom_to_top[].Tb": "Layer physical temperature used in layer-emission calculations.",
+    "soil.layers_bottom_to_top[].epsr_im": "Imaginary part of layer relative permittivity.",
+    "soil.layers_bottom_to_top[].epsr_re": "Real part of layer relative permittivity.",
+    "soil.layers_bottom_to_top[].layerZaxis": "Layer top elevation parameter, ordered from bottom to top.",
+    "soil.layers_bottom_to_top[].soilType": "Roughness correlation type: `1` Gaussian or `2` exponential.",
+    "theta_xoz": "Scattering angles in the incidence plane.",
+    "thetas": "Scattering polar angles.",
+    "tol": "GMRES convergence tolerance.",
+    "xr": "Position of the left x boundary.",
+    "yr": "Position of the back y boundary.",
+    "zr": "Position of the bottom z boundary."
+  },
+  "json_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "Lx": {
+        "description": "Simulation-domain length in the x direction."
+      },
+      "Ly": {
+        "description": "Simulation-domain length in the y direction."
+      },
+      "Lz": {
+        "description": "Simulation-domain depth in the z direction."
+      },
+      "Tb": {
+        "description": "Mean V- and H-polarized brightness temperatures."
+      },
+      "Tg": {
+        "description": "Ground temperature used in the transmitted brightness-temperature contribution."
+      },
+      "Ts": {
+        "description": "Top layer medium temperature; documented as a dummy variable that may not be used."
+      },
+      "algorithm": {
+        "type": "string",
+        "enum": [
+          "vie"
+        ],
+        "description": "Soil algorithm identifier: `vie`."
+      },
+      "angle": {
+        "description": "Incidence angle."
+      },
+      "backscatter": {
+        "description": "Total bistatic scattering coefficients in the backscattering direction, gamma_back, in VV, HV, VH, HH order; linear scale."
+      },
+      "backscatter_angle": {
+        "description": "Backscattering angles and angle errors."
+      },
+      "d": {
+        "description": "Spatial discretization resolution."
+      },
+      "dielectric": {},
+      "dielectric.epsr_g_im": {},
+      "dielectric.epsr_g_re": {},
+      "epsr_g_im": {
+        "description": "Imaginary part of the ground relative permittivity."
+      },
+      "epsr_g_re": {
+        "description": "Real part of the ground relative permittivity."
+      },
+      "fGHz": {
+        "description": "Microwave frequency."
+      },
+      "g_coh": {
+        "description": "Coherent bistatic scattering coefficients."
+      },
+      "g_inc": {
+        "description": "Incoherent bistatic scattering coefficients."
+      },
+      "g_tot": {
+        "description": "Total bistatic scattering coefficients."
+      },
+      "g_tot_inxozHH": {
+        "description": "Total HH bistatic coefficients in the incidence plane."
+      },
+      "g_tot_inxozHV": {
+        "description": "Total HV bistatic coefficients in the incidence plane."
+      },
+      "g_tot_inxozVH": {
+        "description": "Total VH bistatic coefficients in the incidence plane."
+      },
+      "g_tot_inxozVV": {
+        "description": "Total VV bistatic coefficients in the incidence plane."
+      },
+      "geometry": {},
+      "geometry.Lx": {},
+      "geometry.Ly": {},
+      "geometry.Lz": {},
+      "geometry.d": {},
+      "geometry.xr": {},
+      "geometry.yr": {},
+      "geometry.zr": {},
+      "info_json": {
+        "description": "JSON metadata for the outputs."
+      },
+      "maxiter": {
+        "type": "integer",
+        "description": "Maximum GMRES iteration count."
+      },
+      "microwave": {},
+      "microwave.angle": {},
+      "microwave.fGHz": {},
+      "microwave.output_var": {},
+      "monte_carlo": {},
+      "monte_carlo.ir_beg": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "monte_carlo.ir_end": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "monte_carlo.nr": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "nr": {
+        "type": "integer",
+        "description": "Number of medium realizations generated and combined in post-processing."
+      },
+      "output_var": {
+        "type": "string",
+        "enum": [
+          "sigma",
+          "tb"
+        ],
+        "description": "Output type: `tb` (passive brightness temperature) or `sigma` (active backscatter)."
+      },
+      "phis": {
+        "description": "Scattering azimuth angles."
+      },
+      "rest": {
+        "type": "integer",
+        "description": "GMRES restart parameter."
+      },
+      "slurm": {},
+      "slurm.dda": {},
+      "slurm.dda.array_concurrency": {},
+      "slurm.dda.cpus_per_task": {},
+      "slurm.dda.nodes": {},
+      "slurm.dda.ntasks": {},
+      "slurm.glut": {},
+      "slurm.glut.cpus_per_task": {},
+      "soil": {
+        "description": "Soil profile data are ordered from bottom to top."
+      },
+      "soil.layers_bottom_to_top": {
+        "description": "Soil profile layers ordered from bottom to top; each layer uses the documented soil fields."
+      },
+      "soil.layers_bottom_to_top[].CLx": {
+        "description": "Correlation length in the x direction."
+      },
+      "soil.layers_bottom_to_top[].CLy": {
+        "description": "Correlation length in the y direction."
+      },
+      "soil.layers_bottom_to_top[].RMSHeight": {
+        "description": "RMS roughness height."
+      },
+      "soil.layers_bottom_to_top[].Tb": {
+        "description": "Layer physical temperature used in layer-emission calculations."
+      },
+      "soil.layers_bottom_to_top[].epsr_im": {
+        "description": "Imaginary part of layer relative permittivity."
+      },
+      "soil.layers_bottom_to_top[].epsr_re": {
+        "description": "Real part of layer relative permittivity."
+      },
+      "soil.layers_bottom_to_top[].layerZaxis": {
+        "description": "Layer top elevation parameter, ordered from bottom to top."
+      },
+      "soil.layers_bottom_to_top[].soilType": {
+        "type": "integer",
+        "enum": [
+          1,
+          2
+        ],
+        "description": "Roughness correlation type: `1` Gaussian or `2` exponential."
+      },
+      "solver": {},
+      "solver.maxiter": {},
+      "solver.rest": {},
+      "solver.tol": {},
+      "temperature": {},
+      "temperature.Tg": {},
+      "temperature.Ts": {},
+      "theta_xoz": {
+        "description": "Scattering angles in the incidence plane."
+      },
+      "thetas": {
+        "description": "Scattering polar angles."
+      },
+      "tol": {
+        "description": "GMRES convergence tolerance."
+      },
+      "xr": {
+        "description": "Position of the left x boundary."
+      },
+      "yr": {
+        "description": "Position of the back y boundary."
+      },
+      "zr": {
+        "description": "Position of the bottom z boundary."
+      }
+    },
+    "required": [
+      "monte_carlo.ir_beg",
+      "monte_carlo.ir_end",
+      "monte_carlo.nr"
+    ],
+    "additionalProperties": false
+  },
+  "contract_revision": "eb2bf3595a7bb7c91df53afb110fac63b120eeef80e58b3143286c4e7083835d"
+}

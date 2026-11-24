@@ -1,0 +1,332 @@
+{
+  "bundle_version": 1,
+  "generated_at": "2026-11-23T05:15:06.515204+00:00",
+  "models": [
+    {
+      "model_id": "aiem/python",
+      "name": "AIEM",
+      "package": "AIEM/python",
+      "scenario_flag": "soil",
+      "algorithm": "aiem",
+      "output_vars": [
+        "sigma"
+      ],
+      "privilege_level": 0,
+      "credits": 1,
+      "runtime_tier": "fast",
+      "ready": false,
+      "summary": "AIEM (soil/aiem)",
+      "contract_path": "contracts/aiem__python.json",
+      "doc_paths": []
+    },
+    {
+      "model_id": "dmrt_bic-v1",
+      "name": "DMRT BIC Active",
+      "package": "DMRT_BIC-v1",
+      "scenario_flag": "snow",
+      "algorithm": "bic",
+      "output_vars": [
+        "sigma",
+        "tb"
+      ],
+      "privilege_level": 0,
+      "credits": 1,
+      "runtime_tier": "fast",
+      "ready": true,
+      "summary": "DMRT BIC Active (snow/bic)",
+      "contract_path": "contracts/dmrt_bic-v1.json",
+      "doc_paths": [
+        "docs/DMRT_BIC/DMRT_BIC.md"
+      ]
+    },
+    {
+      "model_id": "dmrt_qms",
+      "name": "DMRT QMS Active",
+      "package": "DMRT_QMS",
+      "scenario_flag": "snow",
+      "algorithm": "qms",
+      "output_vars": [
+        "sigma",
+        "tb"
+      ],
+      "privilege_level": 0,
+      "credits": 1,
+      "runtime_tier": "fast",
+      "ready": true,
+      "summary": "DMRT QMS Active (snow/qms)",
+      "contract_path": "contracts/dmrt_qms.json",
+      "doc_paths": [
+        "docs/DMRT_QMS/DMRT_QMS.md"
+      ]
+    },
+    {
+      "model_id": "dmrt_tri/matlab",
+      "name": "DMRT TRI Snow Properties",
+      "package": "DMRT_TRI/matlab",
+      "scenario_flag": "snow",
+      "algorithm": "tri",
+      "output_vars": [
+        "phase",
+        "r_active",
+        "r_passive"
+      ],
+      "privilege_level": 50,
+      "credits": 1,
+      "runtime_tier": "medium",
+      "ready": false,
+      "summary": "DMRT TRI Snow Properties (snow/tri)",
+      "contract_path": "contracts/dmrt_tri__matlab.json",
+      "doc_paths": []
+    },
+    {
+      "model_id": "dmrt_tri/python",
+      "name": "DMRT TRI Active",
+      "package": "DMRT_TRI/python",
+      "scenario_flag": "snow",
+      "algorithm": "tri",
+      "output_vars": [
+        "sigma",
+        "tb"
+      ],
+      "privilege_level": 0,
+      "credits": 1,
+      "runtime_tier": "fast",
+      "ready": true,
+      "summary": "DMRT TRI Active (snow/tri)",
+      "contract_path": "contracts/dmrt_tri__python.json",
+      "doc_paths": [
+        "docs/DMRT_TRI/DMRT_TRI-agent-guide.md",
+        "docs/DMRT_TRI/DMRT_TRI.md"
+      ]
+    },
+    {
+      "model_id": "lut/dmrt",
+      "name": "DMRT LUT",
+      "package": "LUT/DMRT",
+      "scenario_flag": "snow",
+      "algorithm": "rt",
+      "output_vars": [
+        "lut"
+      ],
+      "privilege_level": 50,
+      "credits": 1,
+      "runtime_tier": "hpc",
+      "ready": false,
+      "summary": "DMRT LUT (snow/rt)",
+      "contract_path": "contracts/lut__dmrt.json",
+      "doc_paths": []
+    },
+    {
+      "model_id": "nmm3d-vie-dda/v1",
+      "name": "NMM3D VIE DDA Active",
+      "package": "NMM3D-VIE-DDA/v1",
+      "scenario_flag": "soil",
+      "algorithm": "vie",
+      "output_vars": [
+        "sigma",
+        "tb"
+      ],
+      "privilege_level": 0,
+      "credits": 1,
+      "runtime_tier": "hpc",
+      "ready": true,
+      "summary": "NMM3D VIE DDA Active (soil/vie)",
+      "contract_path": "contracts/nmm3d-vie-dda__v1.json",
+      "doc_paths": [
+        "docs/NMM3D_VIE_DDA/NMM3D-VIE-DDA.md"
+      ]
+    },
+    {
+      "model_id": "nmm3d_sie/v1",
+      "name": "NMM3D SIE DDA Active",
+      "package": "NMM3D_SIE/v1",
+      "scenario_flag": "soil",
+      "algorithm": "sie",
+      "output_vars": [
+        "sigma",
+        "tb"
+      ],
+      "privilege_level": 50,
+      "credits": 1,
+      "runtime_tier": "hpc",
+      "ready": false,
+      "summary": "NMM3D SIE DDA Active (soil/sie)",
+      "contract_path": "contracts/nmm3d_sie__v1.json",
+      "doc_paths": []
+    },
+    {
+      "model_id": "smrt",
+      "name": "SMRT",
+      "package": "SMRT",
+      "scenario_flag": "snow",
+      "algorithm": "smrt",
+      "output_vars": [
+        "sigma",
+        "tb"
+      ],
+      "privilege_level": 50,
+      "credits": 1,
+      "runtime_tier": "fast",
+      "ready": false,
+      "summary": "SMRT (snow/smrt)",
+      "contract_path": "contracts/smrt.json",
+      "doc_paths": []
+    },
+    {
+      "model_id": "vart/python",
+      "name": "Vegetation Active Radiative Transfer (VART) model",
+      "package": "VART/python",
+      "scenario_flag": "veg",
+      "algorithm": "rt",
+      "output_vars": [
+        "sigma"
+      ],
+      "privilege_level": 50,
+      "credits": 1,
+      "runtime_tier": "medium",
+      "ready": false,
+      "summary": "Vegetation Active Radiative Transfer (VART) model (veg/rt)",
+      "contract_path": "contracts/vart__python.json",
+      "doc_paths": []
+    },
+    {
+      "model_id": "vprt/python",
+      "name": "Vegetation Passive Radiative Transfer (VPRT) Model",
+      "package": "VPRT/python",
+      "scenario_flag": "veg",
+      "algorithm": "rt",
+      "output_vars": [
+        "tb"
+      ],
+      "privilege_level": 0,
+      "credits": 1,
+      "runtime_tier": "medium",
+      "ready": true,
+      "summary": "Vegetation Passive Radiative Transfer (VPRT) Model (veg/rt)",
+      "contract_path": "contracts/vprt__python.json",
+      "doc_paths": [
+        "docs/VPRT/VPRT.md"
+      ]
+    },
+    {
+      "model_id": "vprt/v0",
+      "name": "Vegetation Passive Radiative Transfer (VPRT) Model",
+      "package": "VPRT/v0",
+      "scenario_flag": "veg",
+      "algorithm": "old_rt",
+      "output_vars": [
+        "tb"
+      ],
+      "privilege_level": 0,
+      "credits": 1,
+      "runtime_tier": "medium",
+      "ready": false,
+      "summary": "Vegetation Passive Radiative Transfer (VPRT) Model (veg/old_rt)",
+      "contract_path": "contracts/vprt__v0.json",
+      "doc_paths": []
+    },
+    {
+      "model_id": "wsis/v1",
+      "name": "WSIS",
+      "package": "WSIS/v1",
+      "scenario_flag": "icesheet",
+      "algorithm": "rt",
+      "output_vars": [
+        "tb"
+      ],
+      "privilege_level": 50,
+      "credits": 1,
+      "runtime_tier": "medium",
+      "ready": false,
+      "summary": "WSIS (icesheet/rt)",
+      "contract_path": "contracts/wsis__v1.json",
+      "doc_paths": []
+    }
+  ],
+  "docs": [
+    {
+      "doc_id": "dmrt_bic_dmrt_bic",
+      "title": "DMRT BIC",
+      "model_id": "dmrt_bic-v1",
+      "category": "model-doc",
+      "path": "docs/DMRT_BIC/DMRT_BIC.md",
+      "tags": [
+        "dmrt_bic"
+      ]
+    },
+    {
+      "doc_id": "dmrt_qms_dmrt_qms",
+      "title": "DMRT QMS",
+      "model_id": "dmrt_qms",
+      "category": "model-doc",
+      "path": "docs/DMRT_QMS/DMRT_QMS.md",
+      "tags": [
+        "dmrt_qms"
+      ]
+    },
+    {
+      "doc_id": "dmrt_tri_dmrt_tri-agent-guide",
+      "title": "DMRT TRI-agent-guide",
+      "model_id": "dmrt_tri/python",
+      "category": "agent-guide",
+      "path": "docs/DMRT_TRI/DMRT_TRI-agent-guide.md",
+      "tags": [
+        "dmrt_tri"
+      ]
+    },
+    {
+      "doc_id": "dmrt_tri_dmrt_tri",
+      "title": "DMRT TRI",
+      "model_id": "dmrt_tri/python",
+      "category": "model-doc",
+      "path": "docs/DMRT_TRI/DMRT_TRI.md",
+      "tags": [
+        "dmrt_tri"
+      ]
+    },
+    {
+      "doc_id": "fqa",
+      "title": "FQA",
+      "model_id": null,
+      "category": "model-doc",
+      "path": "docs/FQA.md",
+      "tags": []
+    },
+    {
+      "doc_id": "fqa_eng",
+      "title": "FQA eng",
+      "model_id": null,
+      "category": "model-doc",
+      "path": "docs/FQA_eng.md",
+      "tags": []
+    },
+    {
+      "doc_id": "nmm3d_vie_dda_nmm3d-vie-dda",
+      "title": "NMM3D-VIE-DDA",
+      "model_id": "nmm3d-vie-dda/v1",
+      "category": "model-doc",
+      "path": "docs/NMM3D_VIE_DDA/NMM3D-VIE-DDA.md",
+      "tags": [
+        "nmm3d_vie_dda"
+      ]
+    },
+    {
+      "doc_id": "rshub_toolbox_description",
+      "title": "RSHub Toolbox Description",
+      "model_id": null,
+      "category": "model-doc",
+      "path": "docs/RSHub_Toolbox_Description.md",
+      "tags": []
+    },
+    {
+      "doc_id": "vprt_vprt",
+      "title": "VPRT",
+      "model_id": "vprt/python",
+      "category": "model-doc",
+      "path": "docs/VPRT/VPRT.md",
+      "tags": [
+        "vprt"
+      ]
+    }
+  ]
+}

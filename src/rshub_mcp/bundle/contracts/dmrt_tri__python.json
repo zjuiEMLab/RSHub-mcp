@@ -1,0 +1,407 @@
+{
+  "bundle_version": 1,
+  "model_id": "dmrt_tri/python",
+  "package": "DMRT_TRI/python",
+  "scenario_flag": "snow",
+  "algorithm": "tri",
+  "output_vars": [
+    "sigma",
+    "tb"
+  ],
+  "credits": 1,
+  "units": {
+    "Tg": "K",
+    "Tsnow": "K",
+    "angle": "deg",
+    "depth": "cm",
+    "fGHz": "GHz",
+    "film": "%",
+    "rho": "g/cm^3",
+    "wet": "%"
+  },
+  "defaults": {
+    "Tg": 270,
+    "Tsnow": [
+      273,
+      273,
+      273
+    ],
+    "algorithm": "tri",
+    "angle": 40,
+    "clayfrac": 0.3,
+    "depth": [
+      20,
+      20,
+      20
+    ],
+    "fGHz": [
+      37
+    ],
+    "film": [
+      0,
+      0,
+      0
+    ],
+    "kc": [
+      10000,
+      10000,
+      10000
+    ],
+    "mv": 0.4,
+    "output_var": "tb",
+    "rho": [
+      0.3,
+      0.3,
+      0.3
+    ],
+    "scenario_flag": "snow",
+    "surf_model_setting": [
+      "QH",
+      0,
+      0.2
+    ],
+    "wet": [
+      0,
+      0,
+      0
+    ],
+    "zp": [
+      1.2,
+      1.2,
+      1.2
+    ]
+  },
+  "layer_fields": [
+    "Tsnow",
+    "depth",
+    "film",
+    "kc",
+    "rho",
+    "wet",
+    "zp"
+  ],
+  "scalar_to_array_fields": [
+    "Tsnow",
+    "depth",
+    "film",
+    "kc",
+    "rho",
+    "wet",
+    "zp"
+  ],
+  "input_aliases": {
+    "scenario": "scenario_flag",
+    "model": "algorithm",
+    "result_type": "output_var",
+    "output": "output_var",
+    "frequency": "fGHz",
+    "frequency_GHz": "fGHz",
+    "centre_frequency_GHz": "fGHz",
+    "center_frequency_GHz": "fGHz",
+    "incidence_angle": "angle",
+    "incidence_deg": "angle",
+    "ground_temperature": "Tg",
+    "ground_temp": "Tg",
+    "ground_temp_K": "Tg",
+    "soil_moisture": "mv",
+    "soil_clay_fraction": "clayfrac",
+    "clay_fraction": "clayfrac",
+    "clay_frac": "clayfrac",
+    "layer_depth_cm": "depth",
+    "snow_depth_cm": "depth",
+    "layer_density_g_cm3": "rho",
+    "snow_density_g_cm3": "rho",
+    "layer_temperature_K": "Tsnow",
+    "layer_temp_K": "Tsnow",
+    "layer_zp": "zp",
+    "grain_zeta": "zp",
+    "layer_kc": "kc",
+    "grain_kc": "kc",
+    "layer_wet": "wet",
+    "wetness_pct": "wet",
+    "layer_film": "film",
+    "film_pct": "film",
+    "surface": "surf_model_setting",
+    "surface_scheme": "surf_model_setting"
+  },
+  "ignored_input_fields": [
+    "Q",
+    "H",
+    "layers",
+    "surface_q",
+    "surface_h"
+  ],
+  "ignored_input_prefixes": [
+    "parameter"
+  ],
+  "surface_models_by_output": {
+    "tb": [
+      "QH"
+    ],
+    "sigma": [
+      "OH"
+    ]
+  },
+  "parameter_labels": {
+    "Tg": "Ground temperature",
+    "Tsnow": "Snow layer temperature",
+    "algorithm": "Radiative transfer / scattering algorithm",
+    "angle": "Incidence angle",
+    "clayfrac": "Soil clay fraction (0-1)",
+    "depth": "Snow layer thickness (top-to-bottom)",
+    "fGHz": "Microwave frequency",
+    "film": "Water film share of total liquid water (%)",
+    "kc": "Snow microstructure wavenumber / zeta scale (kc)",
+    "mv": "Volumetric soil moisture (0-1)",
+    "output_var": "Output mode (tb = passive brightness temp, sigma = active backscatter)",
+    "rho": "Snow layer density",
+    "scenario_flag": "Target scenario (snow, soil, veg, icesheet)",
+    "surf_model_setting": "Ground surface roughness model (QH for tb, OH for sigma)",
+    "wet": "Snow liquid water content (wetness %)",
+    "zp": "Snow microstructure shape / b parameter (zp)"
+  },
+  "parameter_notes": {
+    "Tg": "Default: `270`. Ground temperature.",
+    "Tsnow": "Default: `[273, 273, 273]`. Snow layer temperature.",
+    "algorithm": "Snow model algorithm identifier: `tri`.",
+    "angle": "Default: `40`. Incident angle; accepts arrays.",
+    "clayfrac": "Default: `0.3`. Soil clay fraction.",
+    "depth": "Default: `[20, 20, 20]`. Snow layer thickness.",
+    "fGHz": "Default: `[13.4, 17.2, 37]`. Frequency; accepts arrays.",
+    "film": "Default: `[0, 0, 0]`. Layered film percentage of total water (0/50/100).",
+    "kc": "Default: `[10000, 10000, 10000]`. Layered zeta parameter.",
+    "mv": "Default: `0.4`. Soil moisture (volumetric).",
+    "output_var": "Default: `tb`. Output type: `tb` (passive) or `sigma` (active).",
+    "rho": "Default: `[0.3, 0.3, 0.3]`. Snow density per layer.",
+    "scenario_flag": "Snow scenario identifier.",
+    "surf_model_setting": "Default: `[\"QH\", 0, 0]`. Use `[QH, q, h]` for passive or `[OH, rms_cm, cl_over_rms]` for active.",
+    "wet": "Default: `[0, 0, 0]`. Layered wetness (percent water content).",
+    "zp": "Default: `[1.2, 1.2, 1.2]`. Layered b parameter."
+  },
+  "json_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "Tg": {
+        "type": "number",
+        "minimum": 200,
+        "maximum": 300,
+        "description": "Default: `270`. Ground temperature."
+      },
+      "Tsnow": {
+        "oneOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "number"
+            }
+          }
+        ],
+        "minimum": 200,
+        "maximum": 280,
+        "description": "Default: `[273, 273, 273]`. Snow layer temperature."
+      },
+      "algorithm": {
+        "type": "string",
+        "description": "Snow model algorithm identifier: `tri`."
+      },
+      "angle": {
+        "oneOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "number"
+            }
+          }
+        ],
+        "minimum": 0,
+        "maximum": 180,
+        "description": "Default: `40`. Incident angle; accepts arrays."
+      },
+      "clayfrac": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "description": "Default: `0.3`. Soil clay fraction."
+      },
+      "depth": {
+        "oneOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "number"
+            }
+          }
+        ],
+        "description": "Default: `[20, 20, 20]`. Snow layer thickness."
+      },
+      "fGHz": {
+        "oneOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "number"
+            }
+          }
+        ],
+        "description": "Default: `[13.4, 17.2, 37]`. Frequency; accepts arrays."
+      },
+      "film": {
+        "oneOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "number"
+            }
+          }
+        ],
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Default: `[0, 0, 0]`. Layered film percentage of total water (0/50/100)."
+      },
+      "kc": {
+        "oneOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "number"
+            }
+          }
+        ],
+        "description": "Default: `[10000, 10000, 10000]`. Layered zeta parameter."
+      },
+      "mv": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "description": "Default: `0.4`. Soil moisture (volumetric)."
+      },
+      "output_var": {
+        "type": "string",
+        "enum": [
+          "sigma",
+          "tb"
+        ],
+        "description": "Default: `tb`. Output type: `tb` (passive) or `sigma` (active)."
+      },
+      "rho": {
+        "oneOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "number"
+            }
+          }
+        ],
+        "minimum": 0.01,
+        "maximum": 0.7,
+        "description": "Default: `[0.3, 0.3, 0.3]`. Snow density per layer."
+      },
+      "scenario_flag": {
+        "type": "string",
+        "enum": [
+          "snow"
+        ],
+        "description": "Snow scenario identifier."
+      },
+      "surf_model_setting": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 3,
+        "prefixItems": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "number"
+          }
+        ],
+        "items": false,
+        "description": "Default: `[\"QH\", 0, 0]`. Use `[QH, q, h]` for passive or `[OH, rms_cm, cl_over_rms]` for active."
+      },
+      "wet": {
+        "oneOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "number"
+            }
+          }
+        ],
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Default: `[0, 0, 0]`. Layered wetness (percent water content)."
+      },
+      "zp": {
+        "oneOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "number"
+            }
+          }
+        ],
+        "description": "Default: `[1.2, 1.2, 1.2]`. Layered b parameter."
+      }
+    },
+    "required": [
+      "Tg",
+      "Tsnow",
+      "algorithm",
+      "angle",
+      "clayfrac",
+      "depth",
+      "fGHz",
+      "film",
+      "kc",
+      "mv",
+      "output_var",
+      "rho",
+      "scenario_flag",
+      "surf_model_setting",
+      "wet",
+      "zp"
+    ],
+    "additionalProperties": false
+  },
+  "contract_revision": "8bddc3fcd4267c9d2170e0dea0285747700855d26803039b61aa902746e38311"
+}

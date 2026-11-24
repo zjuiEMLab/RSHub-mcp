@@ -1,0 +1,126 @@
+{
+  "bundle_version": 1,
+  "model_id": "vart/python",
+  "package": "VART/python",
+  "scenario_flag": "veg",
+  "algorithm": "rt",
+  "output_vars": [
+    "sigma"
+  ],
+  "credits": 1,
+  "units": {},
+  "defaults": {
+    "Height_total": 8,
+    "clay": 0.18,
+    "core_num": 16,
+    "deg0inc": 40,
+    "fGHz": 1.26,
+    "fine": 0,
+    "incoh": 1,
+    "output_var": "backscatter",
+    "perm_soil_i": 0,
+    "perm_soil_r": 0,
+    "ratio": 11,
+    "rmsh": 0.0078,
+    "rough_type": 2,
+    "scatters": [
+      [
+        1,
+        0.37,
+        7.85,
+        0.15,
+        0,
+        20,
+        0,
+        8,
+        0.23
+      ],
+      [
+        1,
+        0.5,
+        1.41,
+        0.0288,
+        25,
+        50,
+        0,
+        8,
+        2.76
+      ],
+      [
+        1,
+        0.55,
+        0.44,
+        0.012,
+        20,
+        50,
+        0,
+        8,
+        41.4
+      ],
+      [
+        0,
+        0.58,
+        0.0001,
+        0.02,
+        0,
+        90,
+        0,
+        8,
+        7391.28
+      ]
+    ],
+    "sm": 0.2529
+  },
+  "layer_fields": [],
+  "scalar_to_array_fields": [],
+  "input_aliases": {},
+  "ignored_input_fields": [],
+  "ignored_input_prefixes": [],
+  "surface_models_by_output": {},
+  "parameter_labels": {
+    "Height_total": "Total canopy height",
+    "clay": "Soil clay fraction",
+    "core_num": "core_num",
+    "deg0inc": "deg0inc",
+    "fGHz": "Microwave frequency",
+    "fine": "fine",
+    "incoh": "incoh",
+    "output_var": "Output mode (tb = passive brightness temp, sigma = active backscatter)",
+    "perm_soil_i": "perm_soil_i",
+    "perm_soil_r": "perm_soil_r",
+    "ratio": "ratio",
+    "rmsh": "Soil surface RMS height",
+    "rough_type": "Surface correlation function (1=Gaussian, 2=Exp, 3=1.5-power)",
+    "scatters": "Canopy scatterer geometry & density entries",
+    "sm": "Soil volumetric moisture"
+  },
+  "parameter_notes": {},
+  "json_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "Height_total": {},
+      "clay": {},
+      "core_num": {},
+      "deg0inc": {},
+      "fGHz": {},
+      "fine": {},
+      "incoh": {},
+      "output_var": {
+        "enum": [
+          "sigma"
+        ]
+      },
+      "perm_soil_i": {},
+      "perm_soil_r": {},
+      "ratio": {},
+      "rmsh": {},
+      "rough_type": {},
+      "scatters": {},
+      "sm": {}
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "contract_revision": "9c9f7b7df6d1161b48e46e6288be37fe60961c342a4bac8e8ecff1216f4a9d37"
+}

@@ -1,0 +1,172 @@
+{
+  "bundle_version": 1,
+  "model_id": "smrt",
+  "package": "SMRT",
+  "scenario_flag": "snow",
+  "algorithm": "smrt",
+  "output_vars": [
+    "sigma",
+    "tb"
+  ],
+  "credits": 1,
+  "units": {},
+  "defaults": {
+    "angle": [
+      40
+    ],
+    "fGHz": [
+      37
+    ],
+    "interface": {
+      "type": "flat"
+    },
+    "interface.type": "flat",
+    "model": {
+      "emmodel": "dmrt_qcacp_shortrange",
+      "rtsolver": "dort",
+      "rtsolver_options": {}
+    },
+    "model.emmodel": "dmrt_qcacp_shortrange",
+    "model.rtsolver": "dort",
+    "model.rtsolver_options": {},
+    "output_var": "tb",
+    "snow": {
+      "microstructure_model": "sticky_hard_spheres",
+      "thickness": [
+        0.1,
+        0.2
+      ],
+      "density": [
+        200,
+        300
+      ],
+      "radius": [
+        0.0002,
+        0.0002
+      ],
+      "stickiness": [
+        0.1,
+        0.1
+      ],
+      "temperature": [
+        270,
+        260
+      ],
+      "p_ex": [
+        5e-05,
+        5e-05
+      ],
+      "volumetric_liquid_water ": null
+    },
+    "snow.density": [
+      200,
+      300
+    ],
+    "snow.microstructure_model": "sticky_hard_spheres",
+    "snow.p_ex": [
+      5e-05,
+      5e-05
+    ],
+    "snow.radius": [
+      0.0002,
+      0.0002
+    ],
+    "snow.stickiness": [
+      0.1,
+      0.1
+    ],
+    "snow.temperature": [
+      270,
+      260
+    ],
+    "snow.thickness": [
+      0.1,
+      0.2
+    ],
+    "soil": {
+      "substrate_model": "soil_wegmuller",
+      "permittivity_model": "dobson85_peplinski95",
+      "temperature": 270,
+      "moisture": null,
+      "sand": null,
+      "clay": null,
+      "drymatter": null,
+      "roughness_rms": null,
+      "corr_length": null
+    },
+    "soil.permittivity_model": "dobson85_peplinski95",
+    "soil.substrate_model": "soil_wegmuller",
+    "soil.temperature": 270,
+    "soil_substrate": "no"
+  },
+  "layer_fields": [],
+  "scalar_to_array_fields": [],
+  "input_aliases": {},
+  "ignored_input_fields": [],
+  "ignored_input_prefixes": [],
+  "surface_models_by_output": {},
+  "parameter_labels": {
+    "angle": "Incidence angle",
+    "fGHz": "Microwave frequency",
+    "interface": "interface",
+    "interface.type": "interface.type",
+    "model": "model",
+    "model.emmodel": "model.emmodel",
+    "model.rtsolver": "model.rtsolver",
+    "model.rtsolver_options": "model.rtsolver_options",
+    "output_var": "Output mode (tb = passive brightness temp, sigma = active backscatter)",
+    "snow": "snow",
+    "snow.density": "snow.density",
+    "snow.microstructure_model": "snow.microstructure_model",
+    "snow.p_ex": "snow.p_ex",
+    "snow.radius": "snow.radius",
+    "snow.stickiness": "snow.stickiness",
+    "snow.temperature": "snow.temperature",
+    "snow.thickness": "snow.thickness",
+    "soil": "soil",
+    "soil.permittivity_model": "soil.permittivity_model",
+    "soil.substrate_model": "soil.substrate_model",
+    "soil.temperature": "soil.temperature",
+    "soil_substrate": "soil_substrate"
+  },
+  "parameter_notes": {},
+  "json_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "angle": {},
+      "fGHz": {},
+      "interface": {},
+      "interface.type": {},
+      "model": {},
+      "model.emmodel": {},
+      "model.rtsolver": {},
+      "model.rtsolver_options": {},
+      "output_var": {
+        "enum": [
+          "sigma",
+          "tb"
+        ]
+      },
+      "snow": {},
+      "snow.density": {},
+      "snow.microstructure_model": {},
+      "snow.p_ex": {},
+      "snow.radius": {},
+      "snow.stickiness": {},
+      "snow.temperature": {},
+      "snow.thickness": {},
+      "soil": {},
+      "soil.permittivity_model": {},
+      "soil.substrate_model": {},
+      "soil.temperature": {},
+      "soil_substrate": {}
+    },
+    "required": [
+      "model.emmodel",
+      "model.rtsolver"
+    ],
+    "additionalProperties": false
+  },
+  "contract_revision": "1c82507a7026379e92a92c3440b2b9778d30b722194a388b0ee28fabc3ef3d9a"
+}

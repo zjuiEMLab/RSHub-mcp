@@ -1,0 +1,202 @@
+{
+  "bundle_version": 1,
+  "model_id": "dmrt_bic-v1",
+  "package": "DMRT_BIC-v1",
+  "scenario_flag": "snow",
+  "algorithm": "bic",
+  "output_vars": [
+    "sigma",
+    "tb"
+  ],
+  "credits": 1,
+  "units": {
+    "Tg": "K",
+    "Tsnow": "K",
+    "angle": "deg",
+    "depth": "cm",
+    "fGHz": "GHz",
+    "rho": "g/cm^3"
+  },
+  "defaults": {
+    "Nquad": 64,
+    "Tg": 270,
+    "Tsnow": [
+      260,
+      260,
+      260
+    ],
+    "algorithm": "bic",
+    "angle": [
+      30,
+      40,
+      50
+    ],
+    "clayfrac": 0.3,
+    "del": 0.0005,
+    "depth": [
+      20,
+      20,
+      20
+    ],
+    "fGHz": [
+      9.6,
+      13.4,
+      17.2
+    ],
+    "kc": [
+      10000,
+      10000,
+      10000
+    ],
+    "lut_flag": 1,
+    "mv": 0.15,
+    "nd": 64,
+    "nrlz": 50,
+    "output_var": "tb",
+    "rho": [
+      0.3,
+      0.3,
+      0.3
+    ],
+    "scenario_flag": "snow",
+    "surf_model_setting": [
+      "QH",
+      0,
+      0
+    ],
+    "zp": [
+      1.2,
+      1.2,
+      1.2
+    ]
+  },
+  "layer_fields": [
+    "Tsnow",
+    "depth",
+    "kc",
+    "rho",
+    "zp"
+  ],
+  "scalar_to_array_fields": [],
+  "input_aliases": {},
+  "ignored_input_fields": [],
+  "ignored_input_prefixes": [],
+  "surface_models_by_output": {
+    "tb": [
+      "QH",
+      "WM"
+    ],
+    "sigma": [
+      "OH",
+      "SPM3D",
+      "NMM3D"
+    ]
+  },
+  "parameter_labels": {
+    "Nquad": "Nquad",
+    "Tg": "Ground temperature",
+    "Tsnow": "Snow layer temperature",
+    "algorithm": "Radiative transfer / scattering algorithm",
+    "angle": "Incidence angle",
+    "clayfrac": "Soil clay fraction (0-1)",
+    "del": "del",
+    "depth": "Snow layer thickness (top-to-bottom)",
+    "fGHz": "Microwave frequency",
+    "kc": "Snow microstructure wavenumber / zeta scale (kc)",
+    "lut_flag": "Lookup-table mode (nearest, auto, force)",
+    "mv": "Volumetric soil moisture (0-1)",
+    "nd": "nd",
+    "nrlz": "nrlz",
+    "output_var": "Output mode (tb = passive brightness temp, sigma = active backscatter)",
+    "rho": "Snow layer density",
+    "scenario_flag": "Target scenario (snow, soil, veg, icesheet)",
+    "surf_model_setting": "Ground surface roughness model (QH for tb, OH for sigma)",
+    "zp": "Snow microstructure shape / b parameter (zp)"
+  },
+  "parameter_notes": {
+    "Tg": "Default: `270`. Ground temperature.",
+    "Tsnow": "Default: `[260, 260, 260]`. Snow layer temperature.",
+    "algorithm": "Snow algorithm identifier: `bic`.",
+    "angle": "Default: `40`. Incident angle; accepts arrays.",
+    "clayfrac": "Default: `0.3`. Soil clay fraction.",
+    "depth": "Default: `[20, 20, 20]`. Snow layer thickness.",
+    "fGHz": "Default: `37`. Frequency; accepts arrays.",
+    "kc": "Default: `[10000, 10000, 10000]`. Layered zeta parameter.",
+    "mv": "Default: `0.15`. Soil moisture (volumetric).",
+    "output_var": "Default: `tb`. Output type: `tb` (passive) or `sigma` (active).",
+    "rho": "Default: `[0.3, 0.3, 0.3]`. Snow density per layer.",
+    "scenario_flag": "Snow scenario identifier.",
+    "surf_model_setting": "Default: `[\"QH\", 0, 0]`. Use `[QH, q, h]` for passive or `[OH, rms_cm, cl_over_rms]` for active.",
+    "zp": "Default: `[1.2, 1.2, 1.2]`. Layered b parameter."
+  },
+  "json_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "Nquad": {},
+      "Tg": {
+        "description": "Default: `270`. Ground temperature."
+      },
+      "Tsnow": {
+        "description": "Default: `[260, 260, 260]`. Snow layer temperature."
+      },
+      "algorithm": {
+        "type": "string",
+        "enum": [
+          "bic"
+        ],
+        "description": "Snow algorithm identifier: `bic`."
+      },
+      "angle": {
+        "description": "Default: `40`. Incident angle; accepts arrays."
+      },
+      "clayfrac": {
+        "description": "Default: `0.3`. Soil clay fraction."
+      },
+      "del": {},
+      "depth": {
+        "description": "Default: `[20, 20, 20]`. Snow layer thickness."
+      },
+      "fGHz": {
+        "description": "Default: `37`. Frequency; accepts arrays."
+      },
+      "kc": {
+        "description": "Default: `[10000, 10000, 10000]`. Layered zeta parameter."
+      },
+      "lut_flag": {},
+      "mv": {
+        "description": "Default: `0.15`. Soil moisture (volumetric)."
+      },
+      "nd": {},
+      "nrlz": {},
+      "output_var": {
+        "type": "string",
+        "enum": [
+          "sigma",
+          "tb"
+        ],
+        "description": "Default: `tb`. Output type: `tb` (passive) or `sigma` (active)."
+      },
+      "rho": {
+        "description": "Default: `[0.3, 0.3, 0.3]`. Snow density per layer."
+      },
+      "scenario_flag": {
+        "type": "string",
+        "enum": [
+          "snow"
+        ],
+        "description": "Snow scenario identifier."
+      },
+      "surf_model_setting": {
+        "type": "array",
+        "description": "Default: `[\"QH\", 0, 0]`. Use `[QH, q, h]` for passive or `[OH, rms_cm, cl_over_rms]` for active."
+      },
+      "zp": {
+        "description": "Default: `[1.2, 1.2, 1.2]`. Layered b parameter."
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "contract_revision": "b04979a28ee9e44a2e2b3eff84011073336d0062e26aeea9e4826ffc0c1703a6"
+}

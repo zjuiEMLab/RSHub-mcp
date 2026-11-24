@@ -1,0 +1,123 @@
+{
+  "bundle_version": 1,
+  "model_id": "wsis/v1",
+  "package": "WSIS/v1",
+  "scenario_flag": "icesheet",
+  "algorithm": "rt",
+  "output_vars": [
+    "tb"
+  ],
+  "credits": 1,
+  "units": {
+    "LWC": "%"
+  },
+  "defaults": {
+    "G": 0.047,
+    "H": 2030,
+    "LWC": 0,
+    "M": 0.54,
+    "NNr": 10,
+    "Tg": 262,
+    "Ts": 254,
+    "algorithm": "rt",
+    "angle": 40,
+    "beta_sat": 50,
+    "depth": 0,
+    "epsr_ground_i": 0.1,
+    "epsr_ground_r": 5,
+    "fGHz": 1.4,
+    "model": "partial",
+    "output_var": "tb",
+    "pol": "V",
+    "rho_alpha": 150,
+    "rho_c": 0.917,
+    "rho_col": 0.01,
+    "rho_del": 0.029,
+    "rho_o": 0.33,
+    "scenario_flag": "icesheet"
+  },
+  "layer_fields": [],
+  "scalar_to_array_fields": [],
+  "input_aliases": {},
+  "ignored_input_fields": [],
+  "ignored_input_prefixes": [],
+  "surface_models_by_output": {},
+  "parameter_labels": {
+    "G": "G",
+    "H": "H",
+    "LWC": "LWC",
+    "M": "M",
+    "NNr": "NNr",
+    "Tg": "Ground temperature",
+    "Ts": "Ts",
+    "algorithm": "Radiative transfer / scattering algorithm",
+    "angle": "Incidence angle",
+    "beta_sat": "beta_sat",
+    "depth": "Snow layer thickness (top-to-bottom)",
+    "epsr_ground_i": "epsr_ground_i",
+    "epsr_ground_r": "epsr_ground_r",
+    "fGHz": "Microwave frequency",
+    "model": "Source compares case-insensitively",
+    "output_var": "Output mode (tb = passive brightness temp, sigma = active backscatter)",
+    "pol": "pol",
+    "rho_alpha": "rho_alpha",
+    "rho_c": "rho_c",
+    "rho_col": "rho_col",
+    "rho_del": "rho_del",
+    "rho_o": "rho_o",
+    "scenario_flag": "Target scenario (snow, soil, veg, icesheet)"
+  },
+  "parameter_notes": {
+    "model": "Source compares case-insensitively; normalize before preview."
+  },
+  "json_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "G": {},
+      "H": {},
+      "LWC": {},
+      "M": {},
+      "NNr": {},
+      "Tg": {},
+      "Ts": {},
+      "algorithm": {},
+      "angle": {},
+      "beta_sat": {},
+      "depth": {},
+      "epsr_ground_i": {},
+      "epsr_ground_r": {},
+      "fGHz": {},
+      "model": {
+        "type": "string",
+        "enum": [
+          "partial",
+          "incoh",
+          "coh"
+        ],
+        "description": "Source compares case-insensitively; normalize before preview."
+      },
+      "output_var": {
+        "enum": [
+          "tb"
+        ]
+      },
+      "pol": {
+        "type": "string",
+        "enum": [
+          "V",
+          "H"
+        ]
+      },
+      "rho_alpha": {},
+      "rho_c": {},
+      "rho_col": {},
+      "rho_del": {},
+      "rho_o": {},
+      "scenario_flag": {}
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "contract_revision": "968f9e3e12a3c5640ea59a2d21fdc3cec6a745b19ac75ab765e180f08df2e049"
+}

@@ -1,0 +1,275 @@
+{
+  "bundle_version": 1,
+  "model_id": "vprt/python",
+  "package": "VPRT/python",
+  "scenario_flag": "veg",
+  "algorithm": "rt",
+  "output_vars": [
+    "tb"
+  ],
+  "credits": 1,
+  "units": {
+    "Tgnd": "K",
+    "Tveg": "K",
+    "fGHz": "GHz",
+    "rmsh": "m",
+    "scatters[3] L": "m",
+    "scatters[4] D": "m",
+    "scatters[5] beta1": "deg",
+    "scatters[6] beta2": "deg",
+    "scatters[7] disbot": "m",
+    "scatters[8] distop": "m",
+    "scatters[9] NA": "#trees/m^2",
+    "veg_height": "m"
+  },
+  "defaults": {
+    "Flag_coupling": 1,
+    "Flag_forced_cal": 1,
+    "Tgnd": 283.275,
+    "Tveg": 282.9082,
+    "algorithm": "rt",
+    "clay": 0.18,
+    "core_num": 10,
+    "corlength": 0.19,
+    "err": 0.1,
+    "fGHz": 1.41,
+    "output_var": "tb",
+    "perm_soil_i": 0,
+    "perm_soil_r": 0,
+    "rmsh": 0.0193,
+    "rough_type": 2,
+    "scatters": [
+      [
+        1,
+        0.42,
+        7.6,
+        0.085,
+        0,
+        0,
+        0,
+        7.6,
+        0.1312,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0.501,
+        1.05,
+        0.0536,
+        10,
+        80,
+        2,
+        15,
+        1.0496,
+        0,
+        -0.8,
+        0.3
+      ],
+      [
+        1,
+        0.444,
+        0.4,
+        0.0302,
+        20,
+        60,
+        2,
+        15,
+        15.744,
+        -0.008,
+        -0.12,
+        0.5
+      ],
+      [
+        0,
+        0.5,
+        0.0004,
+        0.04,
+        0,
+        90,
+        2,
+        15,
+        1729.7408,
+        -0.008,
+        -0.12,
+        0.5
+      ]
+    ],
+    "scenario_flag": "veg",
+    "sm": 0.2389,
+    "veg_height": 15
+  },
+  "layer_fields": [],
+  "scalar_to_array_fields": [],
+  "input_aliases": {},
+  "ignored_input_fields": [],
+  "ignored_input_prefixes": [],
+  "surface_models_by_output": {},
+  "parameter_labels": {
+    "Flag_coupling": "Flag_coupling",
+    "Flag_forced_cal": "Flag_forced_cal",
+    "Tgnd": "Ground temperature",
+    "Tveg": "Vegetation temperature",
+    "algorithm": "Radiative transfer / scattering algorithm",
+    "clay": "Soil clay fraction",
+    "core_num": "core_num",
+    "corlength": "Surface correlation length",
+    "err": "err",
+    "fGHz": "Microwave frequency",
+    "output_var": "Output mode (tb = passive brightness temp, sigma = active backscatter)",
+    "perm_soil_i": "perm_soil_i",
+    "perm_soil_r": "perm_soil_r",
+    "rmsh": "Soil surface RMS height",
+    "rough_type": "Surface correlation function (1=Gaussian, 2=Exp, 3=1.5-power)",
+    "scatters": "Canopy scatterer geometry & density entries",
+    "scatters[10] profile_a": "Index 10",
+    "scatters[11] profile_b": "Index 11",
+    "scatters[12] profile_c": "Index 12",
+    "scatters[1] type": "Index 1",
+    "scatters[2] VM": "Index 2",
+    "scatters[3] L": "Index 3",
+    "scatters[4] D": "Index 4",
+    "scatters[5] beta1": "Index 5",
+    "scatters[6] beta2": "Index 6",
+    "scatters[7] disbot": "Index 7",
+    "scatters[8] distop": "Index 8",
+    "scatters[9] NA": "Index 9",
+    "scenario_flag": "Target scenario (snow, soil, veg, icesheet)",
+    "sm": "Soil volumetric moisture",
+    "veg_height": "Vegetation height"
+  },
+  "parameter_notes": {
+    "Tgnd": "Default: `300`. Ground temperature.",
+    "Tveg": "Default: `300`. Vegetation temperature.",
+    "clay": "Default: `0.19`. Soil clay fraction.",
+    "corlength": "Default: `0.1`. Surface correlation length.",
+    "fGHz": "Default: `1.41`. Frequency.",
+    "output_var": "Default: `tb`. Passive brightness-temperature output; active mode is not exposed in the UI.",
+    "rmsh": "Default: `0.01`. Surface rms height.",
+    "rough_type": "Default: `2`. Roughness model: `1` Gaussian, `2` Exponential.",
+    "scatters": "Scatter populations; each entry is a 12-element array.",
+    "scatters[10] profile_a": "Index 10. Profile parameter a.",
+    "scatters[11] profile_b": "Index 11. Profile parameter b.",
+    "scatters[12] profile_c": "Index 12. Profile parameter c.",
+    "scatters[1] type": "Index 1. `1` cylinder; `0` disc.",
+    "scatters[2] VM": "Index 2. Volumetric moisture.",
+    "scatters[3] L": "Index 3. Length.",
+    "scatters[4] D": "Index 4. Diameter.",
+    "scatters[5] beta1": "Index 5. Orientation minimum.",
+    "scatters[6] beta2": "Index 6. Orientation maximum.",
+    "scatters[7] disbot": "Index 7. Vertical start.",
+    "scatters[8] distop": "Index 8. Vertical end.",
+    "scatters[9] NA": "Index 9. Number density.",
+    "scenario_flag": "Vegetation scenario identifier.",
+    "sm": "Default: `0.1`. Soil moisture (volumetric).",
+    "veg_height": "Default: `8`. Vegetation height."
+  },
+  "json_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "Flag_coupling": {},
+      "Flag_forced_cal": {},
+      "Tgnd": {
+        "description": "Default: `300`. Ground temperature."
+      },
+      "Tveg": {
+        "description": "Default: `300`. Vegetation temperature."
+      },
+      "algorithm": {},
+      "clay": {
+        "description": "Default: `0.19`. Soil clay fraction."
+      },
+      "core_num": {},
+      "corlength": {
+        "description": "Default: `0.1`. Surface correlation length."
+      },
+      "err": {},
+      "fGHz": {
+        "description": "Default: `1.41`. Frequency."
+      },
+      "output_var": {
+        "type": "string",
+        "enum": [
+          "tb"
+        ],
+        "description": "Default: `tb`. Passive brightness-temperature output; active mode is not exposed in the UI."
+      },
+      "perm_soil_i": {},
+      "perm_soil_r": {},
+      "rmsh": {
+        "description": "Default: `0.01`. Surface rms height."
+      },
+      "rough_type": {
+        "type": "integer",
+        "enum": [
+          1,
+          2
+        ],
+        "description": "Default: `2`. Roughness model: `1` Gaussian, `2` Exponential."
+      },
+      "scatters": {
+        "type": "array",
+        "description": "Scatter populations; each entry is a 12-element array."
+      },
+      "scatters[10] profile_a": {
+        "description": "Index 10. Profile parameter a."
+      },
+      "scatters[11] profile_b": {
+        "description": "Index 11. Profile parameter b."
+      },
+      "scatters[12] profile_c": {
+        "description": "Index 12. Profile parameter c."
+      },
+      "scatters[1] type": {
+        "type": "integer",
+        "enum": [
+          0,
+          1
+        ],
+        "description": "Index 1. `1` cylinder; `0` disc."
+      },
+      "scatters[2] VM": {
+        "description": "Index 2. Volumetric moisture."
+      },
+      "scatters[3] L": {
+        "description": "Index 3. Length."
+      },
+      "scatters[4] D": {
+        "description": "Index 4. Diameter."
+      },
+      "scatters[5] beta1": {
+        "description": "Index 5. Orientation minimum."
+      },
+      "scatters[6] beta2": {
+        "description": "Index 6. Orientation maximum."
+      },
+      "scatters[7] disbot": {
+        "description": "Index 7. Vertical start."
+      },
+      "scatters[8] distop": {
+        "description": "Index 8. Vertical end."
+      },
+      "scatters[9] NA": {
+        "description": "Index 9. Number density."
+      },
+      "scenario_flag": {
+        "type": "string",
+        "enum": [
+          "veg"
+        ],
+        "description": "Vegetation scenario identifier."
+      },
+      "sm": {
+        "description": "Default: `0.1`. Soil moisture (volumetric)."
+      },
+      "veg_height": {
+        "description": "Default: `8`. Vegetation height."
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "contract_revision": "dfefe25bbb65cba71867204d080851d496445b63493d90d86c269d435915f7c2"
+}

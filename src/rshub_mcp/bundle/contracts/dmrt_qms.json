@@ -1,0 +1,184 @@
+{
+  "bundle_version": 1,
+  "model_id": "dmrt_qms",
+  "package": "DMRT_QMS",
+  "scenario_flag": "snow",
+  "algorithm": "qms",
+  "output_vars": [
+    "sigma",
+    "tb"
+  ],
+  "credits": 1,
+  "units": {
+    "Tg": "K",
+    "Tsnow": "K",
+    "angle": "deg",
+    "depth": "cm",
+    "dia": "cm",
+    "fGHz": "GHz",
+    "rho": "g/cm^3"
+  },
+  "defaults": {
+    "Tg": 270,
+    "Tsnow": [
+      260,
+      260,
+      260
+    ],
+    "algorithm": "qms",
+    "angle": [
+      40
+    ],
+    "clayfrac": 0.3,
+    "depth": [
+      20,
+      20,
+      20
+    ],
+    "dia": [
+      0.15,
+      0.15,
+      0.15
+    ],
+    "fGHz": [
+      37
+    ],
+    "mv": 0.15,
+    "output_var": "tb",
+    "rho": [
+      0.3,
+      0.3,
+      0.3
+    ],
+    "scenario_flag": "snow",
+    "surf_model_setting": [
+      "QH",
+      0,
+      0
+    ],
+    "tau": [
+      0.1,
+      0.1,
+      0.1
+    ]
+  },
+  "layer_fields": [
+    "Tsnow",
+    "depth",
+    "dia",
+    "rho",
+    "tau"
+  ],
+  "scalar_to_array_fields": [],
+  "input_aliases": {},
+  "ignored_input_fields": [],
+  "ignored_input_prefixes": [],
+  "surface_models_by_output": {
+    "tb": [
+      "QH",
+      "WM"
+    ],
+    "sigma": [
+      "OH",
+      "SPM3D",
+      "NMM3D"
+    ]
+  },
+  "parameter_labels": {
+    "Tg": "Ground temperature",
+    "Tsnow": "Snow layer temperature",
+    "algorithm": "Radiative transfer / scattering algorithm",
+    "angle": "Incidence angle",
+    "clayfrac": "Soil clay fraction (0-1)",
+    "depth": "Snow layer thickness (top-to-bottom)",
+    "dia": "Snow grain diameter",
+    "fGHz": "Microwave frequency",
+    "mv": "Volumetric soil moisture (0-1)",
+    "output_var": "Output mode (tb = passive brightness temp, sigma = active backscatter)",
+    "rho": "Snow layer density",
+    "scenario_flag": "Target scenario (snow, soil, veg, icesheet)",
+    "surf_model_setting": "Ground surface roughness model (QH for tb, OH for sigma)",
+    "tau": "Snow grain stickiness parameter"
+  },
+  "parameter_notes": {
+    "Tg": "Default: `270`. Ground temperature.",
+    "Tsnow": "Default: `[260, 260, 260]`. Snow layer temperature.",
+    "algorithm": "Snow algorithm identifier: `qms`.",
+    "angle": "Default: `40`. Incident angle; accepts arrays.",
+    "clayfrac": "Default: `0.3`. Soil clay fraction.",
+    "depth": "Default: `[20, 20, 20]`. Snow layer thickness.",
+    "dia": "Default: `[0.15, 0.15, 0.15]`. Grain size per layer.",
+    "fGHz": "Default: `37`. Frequency; accepts arrays.",
+    "mv": "Default: `0.15`. Soil moisture (volumetric).",
+    "output_var": "Default: `tb`. Output type: `tb` (passive) or `sigma` (active).",
+    "rho": "Default: `[0.3, 0.3, 0.3]`. Snow density per layer.",
+    "scenario_flag": "Snow scenario identifier.",
+    "surf_model_setting": "Default: `[\"QH\", 0, 0]`. Use `[QH, q, h]` for passive or `[OH, rms_cm, cl_over_rms]` for active.",
+    "tau": "Default: `[0.1, 0.1, 0.1]`. Stickiness per layer."
+  },
+  "json_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "Tg": {
+        "description": "Default: `270`. Ground temperature."
+      },
+      "Tsnow": {
+        "description": "Default: `[260, 260, 260]`. Snow layer temperature."
+      },
+      "algorithm": {
+        "type": "string",
+        "enum": [
+          "qms"
+        ],
+        "description": "Snow algorithm identifier: `qms`."
+      },
+      "angle": {
+        "description": "Default: `40`. Incident angle; accepts arrays."
+      },
+      "clayfrac": {
+        "description": "Default: `0.3`. Soil clay fraction."
+      },
+      "depth": {
+        "description": "Default: `[20, 20, 20]`. Snow layer thickness."
+      },
+      "dia": {
+        "description": "Default: `[0.15, 0.15, 0.15]`. Grain size per layer."
+      },
+      "fGHz": {
+        "description": "Default: `37`. Frequency; accepts arrays."
+      },
+      "mv": {
+        "description": "Default: `0.15`. Soil moisture (volumetric)."
+      },
+      "output_var": {
+        "type": "string",
+        "enum": [
+          "sigma",
+          "tb"
+        ],
+        "description": "Default: `tb`. Output type: `tb` (passive) or `sigma` (active)."
+      },
+      "rho": {
+        "description": "Default: `[0.3, 0.3, 0.3]`. Snow density per layer."
+      },
+      "scenario_flag": {
+        "type": "string",
+        "enum": [
+          "snow"
+        ],
+        "description": "Snow scenario identifier."
+      },
+      "surf_model_setting": {
+        "type": "array",
+        "description": "Default: `[\"QH\", 0, 0]`. Use `[QH, q, h]` for passive or `[OH, rms_cm, cl_over_rms]` for active."
+      },
+      "tau": {
+        "description": "Default: `[0.1, 0.1, 0.1]`. Stickiness per layer."
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "contract_revision": "725a3896ad569ece53febd3ca09c25f04f4821cc594cc1ca7a04ea3c12e8c6b2"
+}

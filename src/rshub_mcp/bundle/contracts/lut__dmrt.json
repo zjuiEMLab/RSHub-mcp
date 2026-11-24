@@ -1,0 +1,95 @@
+{
+  "bundle_version": 1,
+  "model_id": "lut/dmrt",
+  "package": "LUT/DMRT",
+  "scenario_flag": "snow",
+  "algorithm": "rt",
+  "output_vars": [
+    "lut"
+  ],
+  "credits": 1,
+  "units": {},
+  "defaults": {
+    "Nquad": 64,
+    "Tsnow": 273,
+    "del_range": [
+      0.0001
+    ],
+    "fGHz": [
+      37
+    ],
+    "film_range": 50,
+    "fv_range": [
+      0.2
+    ],
+    "kc_range": [
+      9000
+    ],
+    "nd_range": [
+      100
+    ],
+    "nrlz": 100,
+    "output_var": "lut",
+    "rho_ice": 0.917,
+    "rot": 2,
+    "wet_range": [
+      0.0
+    ],
+    "zeta": 150,
+    "zp_range": [
+      0.2
+    ]
+  },
+  "layer_fields": [],
+  "scalar_to_array_fields": [],
+  "input_aliases": {},
+  "ignored_input_fields": [],
+  "ignored_input_prefixes": [],
+  "surface_models_by_output": {},
+  "parameter_labels": {
+    "Nquad": "Nquad",
+    "Tsnow": "Snow layer temperature",
+    "del_range": "del_range",
+    "fGHz": "Microwave frequency",
+    "film_range": "film_range",
+    "fv_range": "fv_range",
+    "kc_range": "kc_range",
+    "nd_range": "nd_range",
+    "nrlz": "nrlz",
+    "output_var": "Output mode (tb = passive brightness temp, sigma = active backscatter)",
+    "rho_ice": "rho_ice",
+    "rot": "rot",
+    "wet_range": "wet_range",
+    "zeta": "zeta",
+    "zp_range": "zp_range"
+  },
+  "parameter_notes": {},
+  "json_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "Nquad": {},
+      "Tsnow": {},
+      "del_range": {},
+      "fGHz": {},
+      "film_range": {},
+      "fv_range": {},
+      "kc_range": {},
+      "nd_range": {},
+      "nrlz": {},
+      "output_var": {
+        "enum": [
+          "lut"
+        ]
+      },
+      "rho_ice": {},
+      "rot": {},
+      "wet_range": {},
+      "zeta": {},
+      "zp_range": {}
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "contract_revision": "528335001d695864b9cd72c8bd188a4054ffd8ea9d6c3ea38b95aa231986f068"
+}

@@ -1,0 +1,30 @@
+{
+  "bundle_version": 1,
+  "model_id": "nmm3d_sie/v1",
+  "package": "NMM3D_SIE/v1",
+  "scenario_flag": "soil",
+  "algorithm": "sie",
+  "output_vars": [
+    "sigma",
+    "tb"
+  ],
+  "credits": 1,
+  "units": {},
+  "defaults": {},
+  "layer_fields": [],
+  "scalar_to_array_fields": [],
+  "input_aliases": {},
+  "ignored_input_fields": [],
+  "ignored_input_prefixes": [],
+  "surface_models_by_output": {},
+  "parameter_labels": {},
+  "parameter_notes": {},
+  "json_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+  },
+  "contract_revision": "9fa4560d55195ee45ed2f1180d411a5a8d7e0f6e98ad19533bfaca46f90a6980"
+}

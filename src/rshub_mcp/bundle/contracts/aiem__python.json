@@ -1,0 +1,75 @@
+{
+  "bundle_version": 1,
+  "model_id": "aiem/python",
+  "package": "AIEM/python",
+  "scenario_flag": "soil",
+  "algorithm": "aiem",
+  "output_vars": [
+    "sigma"
+  ],
+  "credits": 1,
+  "units": {},
+  "defaults": {
+    "algorithm": "aiem",
+    "fGHz": 1.41,
+    "kl": 0.2955,
+    "ks": 0.2955,
+    "output_var": "sigma",
+    "perm_soil_i": 1.1068,
+    "perm_soil_r": 10.0257,
+    "phi_i_deg": 0,
+    "phi_s_deg": 12.2034,
+    "rough_type": 2,
+    "scenario_flag": "soil",
+    "theta_i_deg": 3,
+    "theta_s_deg": 3
+  },
+  "layer_fields": [],
+  "scalar_to_array_fields": [],
+  "input_aliases": {},
+  "ignored_input_fields": [],
+  "ignored_input_prefixes": [],
+  "surface_models_by_output": {},
+  "parameter_labels": {
+    "algorithm": "Radiative transfer / scattering algorithm",
+    "fGHz": "Microwave frequency",
+    "kl": "Normalized surface correlation length (k*l)",
+    "ks": "Normalized surface RMS height (k*s)",
+    "output_var": "Output mode (tb = passive brightness temp, sigma = active backscatter)",
+    "perm_soil_i": "perm_soil_i",
+    "perm_soil_r": "perm_soil_r",
+    "phi_i_deg": "phi_i_deg",
+    "phi_s_deg": "phi_s_deg",
+    "rough_type": "Surface correlation function (1=Gaussian, 2=Exp, 3=1.5-power)",
+    "scenario_flag": "Target scenario (snow, soil, veg, icesheet)",
+    "theta_i_deg": "theta_i_deg",
+    "theta_s_deg": "theta_s_deg"
+  },
+  "parameter_notes": {},
+  "json_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "algorithm": {},
+      "fGHz": {},
+      "kl": {},
+      "ks": {},
+      "output_var": {
+        "enum": [
+          "sigma"
+        ]
+      },
+      "perm_soil_i": {},
+      "perm_soil_r": {},
+      "phi_i_deg": {},
+      "phi_s_deg": {},
+      "rough_type": {},
+      "scenario_flag": {},
+      "theta_i_deg": {},
+      "theta_s_deg": {}
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "contract_revision": "302c797ebff45a4b2feecac235b4b52eb3106297b39cd0d9ec9f98443258ae97"
+}

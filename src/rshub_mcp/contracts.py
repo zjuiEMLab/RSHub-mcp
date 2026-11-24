@@ -393,6 +393,9 @@ def _check_prop_schema(field: str, value: Any, prop_schema: dict[str, Any], erro
     _check_numeric_bounds(field, value, prop_schema, errors)
 
 
+_PACKAGED_BUNDLE_DIR = Path(__file__).resolve().parent / "bundle"
+
+
 class StaticBundleContractProvider:
     """Loads compiled `bundle_version: 1` files from a local dir or cached remote URL."""
 
@@ -452,6 +455,13 @@ class StaticBundleContractProvider:
                     ) from None
 
         if not target.exists():
+            packaged = (_PACKAGED_BUNDLE_DIR / clean_rel).resolve()
+            packaged_root = _PACKAGED_BUNDLE_DIR.resolve()
+            if (
+                (packaged_root == packaged or packaged_root in packaged.parents)
+                and packaged.exists()
+            ):
+                return packaged
             raise ContractError(
                 "BUNDLE_NOT_AVAILABLE",
                 f"Static bundle file '{rel_path}' is missing. Set RSHUB_CONTRACT_DIR or RSHUB_BUNDLE_URL.",

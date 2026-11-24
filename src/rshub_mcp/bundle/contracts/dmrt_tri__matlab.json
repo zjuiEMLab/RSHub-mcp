@@ -1,0 +1,31 @@
+{
+  "bundle_version": 1,
+  "model_id": "dmrt_tri/matlab",
+  "package": "DMRT_TRI/matlab",
+  "scenario_flag": "snow",
+  "algorithm": "tri",
+  "output_vars": [
+    "phase",
+    "r_active",
+    "r_passive"
+  ],
+  "credits": 1,
+  "units": {},
+  "defaults": {},
+  "layer_fields": [],
+  "scalar_to_array_fields": [],
+  "input_aliases": {},
+  "ignored_input_fields": [],
+  "ignored_input_prefixes": [],
+  "surface_models_by_output": {},
+  "parameter_labels": {},
+  "parameter_notes": {},
+  "json_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+  },
+  "contract_revision": "70a56278eaabc7758240c87c29e7069a55b0d96cf5617de94d7a1b95441e0b6c"
+}
