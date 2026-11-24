@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rshub-mcp"
+version = "0.2.0"
+description = "MCP server for RSHub microwave remote sensing radiative transfer models"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "ZJU-UIUC Institute EM Lab" },
+]
+dependencies = [
+    "mcp>=1.10.0,<2.0.0",
+    "rshub>=0.4.0",
+    "requests>=2.31.0",
+    "jsonschema>=4.23.0",
+    "referencing>=0.35.0",
+    "numpy>=1.26.0",
+    "scipy>=1.11.0",
+    "h5py>=3.10.0",
+]
+
+[project.optional-dependencies]
+export = [
+    "pyyaml>=6.0.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pyyaml>=6.0.0",
+]
+
+[project.scripts]
+rshub-mcp = "rshub_mcp.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rshub_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

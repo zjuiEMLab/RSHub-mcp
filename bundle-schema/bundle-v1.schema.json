@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rshub.zju.edu.cn/schemas/mcp-bundle-v1.schema.json",
+  "title": "RSHub MCP Static Bundle v1 Manifest",
+  "description": "Stable compiled contract bundle consumed by rshub-mcp. Any internal RSHub-agent contract redesign compiles into this schema.",
+  "type": "object",
+  "required": ["bundle_version", "generated_at", "models"],
+  "properties": {
+    "bundle_version": {
+      "const": 1
+    },
+    "generated_at": {
+      "type": "string",
+      "description": "ISO-8601 UTC timestamp when the bundle was exported."
+    },
+    "source_revision": {
+      "type": "string",
+      "description": "Optional git commit or tag of the upstream contract repository."
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "model_id",
+          "name",
+          "scenario_flag",
+          "algorithm",
+          "output_vars",
+          "privilege_level",
+          "credits",
+          "contract_path"
+        ],
+        "properties": {
+          "model_id": {
+            "type": "string",
+            "description": "Stable identifier such as 'dmrt_tri/python' or 'vprt/python'."
+          },
+          "name": { "type": "string" },
+          "package": { "type": "string" },
+          "scenario_flag": { "type": "string" },
+          "algorithm": { "type": "string" },
+          "output_vars": {
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 1
+          },
+          "privilege_level": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "credits": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Per-model credit cost for production submissions."
+          },
+          "runtime_tier": {
+            "type": "string",
+            "enum": ["fast", "medium", "hpc"]
+          },
+          "ready": {
+            "type": "boolean",
+            "default": true
+          },
+          "summary": { "type": "string" },
+          "contract_path": {
+            "type": "string",
+            "description": "Relative path to the compiled contract JSON inside the bundle."
+          },
+          "doc_paths": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "docs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["doc_id", "title", "path"],
+        "properties": {
+          "doc_id": { "type": "string" },
+          "title": { "type": "string" },
+          "model_id": { "type": ["string", "null"] },
+          "category": { "type": "string" },
+          "path": { "type": "string" },
+          "tags": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}
